@@ -233,3 +233,90 @@ main:focus { outline: none; }
   .aside-label { display: block; margin-bottom: 2px; }
   .project { padding: 18px; }
 }
+
+/* ===========================================================================
+   Blog posts
+   ======================================================================== */
+:root { --tile: #ffffff; --code-bg: #f2f1ec; --ref: #a1a1aa; }
+:root[data-theme="dark"] { --tile: #f4f4f2; --code-bg: #1b1e1f; --ref: #6b6b68; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --tile: #f4f4f2; --code-bg: #1b1e1f; --ref: #6b6b68; } }
+
+.post { padding-top: 48px; }
+.post-header { margin-bottom: 28px; }
+.back { font-size: 14px; color: var(--muted); }
+.back:hover { color: var(--accent); }
+.post h1 {
+  margin: 14px 0 10px; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(30px, 5vw, 42px); line-height: 1.12; letter-spacing: -.02em;
+}
+.post-meta { margin: 0; font-size: 14.5px; color: var(--muted); }
+.post p, .post li { color: var(--text-2); }
+.post p { margin: 0 0 18px; }
+.post h2 {
+  margin: 48px 0 14px; font-family: var(--serif); font-weight: 500; font-size: 28px;
+  letter-spacing: -.01em; line-height: 1.2;
+}
+.post ul, .post ol { margin: 0 0 20px; padding-left: 22px; }
+.post li { margin-bottom: 8px; }
+.post li::marker { color: var(--muted); }
+.post code {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em;
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+
+.toc {
+  margin: 8px 0 8px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.toc-label {
+  margin: 0 0 6px !important; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted) !important;
+}
+.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+.toc li { margin: 2px 0; font-size: 15px; break-inside: avoid; }
+
+.table-wrap { margin: 0 0 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.post table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+.post th, .post td { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.post th { background: var(--surface); font-weight: 600; color: var(--text); white-space: nowrap; }
+.post td { color: var(--text-2); }
+.post tbody tr:last-child td { border-bottom: 0; }
+.post tfoot td { border-top: 1px solid var(--line-strong); border-bottom: 0; }
+.num-table td:nth-child(n+3), .num-table th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+.post td:first-child { color: var(--text); }
+
+.post figure { margin: 28px 0; }
+.post .frame { background: var(--tile); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.post .frame img { width: 100%; height: auto; }
+.post figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--muted); font-style: italic; }
+
+.figure-svg svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.figure-svg { padding: 12px 8px 4px; border: 1px solid var(--line); border-radius: 14px; }
+.figure-svg figcaption { padding: 0 12px 6px; }
+.figure-svg .ink { fill: var(--text); }
+.figure-svg .quiet { fill: var(--muted); }
+.figure-svg .fill-axis { fill: var(--line-strong); }
+.figure-svg .stroke-axis { stroke: var(--line-strong); }
+.figure-svg .stroke-ref { stroke: var(--ref); }
+.figure-svg .box { fill: none; stroke: var(--line-strong); stroke-width: 1.25; }
+.figure-svg .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.figure-svg .bars rect { fill: var(--line-strong); }
+.figure-svg .bars rect.bar-accent { fill: var(--accent); }
+.figure-svg .bars rect:hover { opacity: .8; }
+
+.refs li { font-size: 15px; }
+.post-end { margin-top: 40px; }
+
+.posts .src {
+  margin-left: 8px; font-size: 12px; padding: 1px 7px; border-radius: 5px;
+  background: var(--surface); color: var(--muted);
+}
+.posts .src-site { background: var(--accent-soft); color: var(--accent); }
+
+@media (max-width: 620px) {
+  .post { padding-top: 32px; }
+  .post h2 { font-size: 24px; margin-top: 40px; }
+  .toc ol { columns: 1; }
+  .post th, .post td { padding: 8px 10px; }
+  .post table { font-size: 13.5px; }
+}
