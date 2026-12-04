@@ -26,7 +26,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v=3">
+  <style>
+    /* Figure colours live here so the figures never depend on a cached stylesheet. */
+    .fig { --fig-ink: #18181b; --fig-quiet: #52525b; --fig-line: #8a8f94; --fig-bar: #9aa3a8; --fig-accent: #1f6f6b; --fig-accent-soft: #dcefec; --fig-box: #ffffff; }
+    :root[data-theme="dark"] .fig { --fig-ink: #f1f1ef; --fig-quiet: #c4c4c0; --fig-line: #8d9497; --fig-bar: #7f8a8e; --fig-accent: #6fd0c6; --fig-accent-soft: #173a36; --fig-box: #1b1f20; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) .fig { --fig-ink: #f1f1ef; --fig-quiet: #c4c4c0; --fig-line: #8d9497; --fig-bar: #7f8a8e; --fig-accent: #6fd0c6; --fig-accent-soft: #173a36; --fig-box: #1b1f20; }
+    }
+    .fig svg { width: 100%; height: auto; display: block; font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .fig .ink { fill: var(--fig-ink); }
+    .fig .quiet { fill: var(--fig-quiet); }
+    .fig .fill-axis { fill: var(--fig-line); }
+    .fig .stroke-axis { stroke: var(--fig-line); }
+    .fig .stroke-ref { stroke: var(--fig-quiet); }
+    .fig .box { fill: var(--fig-box); stroke: var(--fig-line); stroke-width: 1.5; }
+    .fig .box-accent { fill: var(--fig-accent-soft); stroke: var(--fig-accent); stroke-width: 2.25; }
+    .fig .bars rect { fill: var(--fig-bar); }
+    .fig .bars rect.bar-accent { fill: var(--fig-accent); }
+    .fig .bars rect:hover { opacity: .8; }
+  </style>
   <script>
     (function () {
       try {
@@ -130,14 +149,14 @@
 
       <p>The trick is to turn pixels into the exact input a Showdown agent expects, then turn its answer back into one line of text.</p>
 
-      <figure class="figure-svg">
-        <svg class="diagram" viewBox="0 0 760 292" role="img" aria-labelledby="pipe-title" font-size="13">
+      <figure class="figure-svg fig">
+        <svg class="diagram" viewBox="0 0 760 292" role="img" aria-labelledby="pipe-title" font-size="14.5">
           <title id="pipe-title">From screen to suggestion, in 8 steps: screen in, suggestion out, and the player still makes every move</title>
           <defs>
             <marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-axis"/></marker>
           </defs>
-          <text x="24" y="34" font-size="15" font-weight="600" class="ink">Screen in, suggestion out: the player still makes every move</text>
-          <g fill="none" class="stroke-axis" stroke-width="1.25">
+          <text x="24" y="34" font-size="17" font-weight="600" class="ink">Screen in, suggestion out: the player still makes every move</text>
+          <g fill="none" class="stroke-axis" stroke-width="1.6">
             <path d="M184 96H208" marker-end="url(#pipe-arrow)"/>
             <path d="M368 96H392" marker-end="url(#pipe-arrow)"/>
             <path d="M552 96H576" marker-end="url(#pipe-arrow)"/>
@@ -150,46 +169,46 @@
           <g text-anchor="middle">
             <rect x="24" y="60" width="160" height="72" rx="8" class="box"/>
             <text x="104" y="84" font-weight="600" class="ink">Game screen</text>
-            <text x="104" y="104" font-size="11.5" class="quiet">iPhone Mirroring</text>
-            <text x="104" y="120" font-size="11.5" class="quiet">frames to the Mac</text>
+            <text x="104" y="104" font-size="12.5" class="quiet">iPhone Mirroring</text>
+            <text x="104" y="120" font-size="12.5" class="quiet">frames to the Mac</text>
 
             <rect x="208" y="60" width="160" height="72" rx="8" class="box"/>
             <text x="288" y="84" font-weight="600" class="ink">Screen reader</text>
-            <text x="288" y="104" font-size="11.5" class="quiet">macOS Vision OCR</text>
-            <text x="288" y="120" font-size="11.5" class="quiet">closed lists of names</text>
+            <text x="288" y="104" font-size="12.5" class="quiet">macOS Vision OCR</text>
+            <text x="288" y="120" font-size="12.5" class="quiet">closed lists of names</text>
 
             <rect x="392" y="60" width="160" height="72" rx="8" class="box"/>
             <text x="472" y="84" font-weight="600" class="ink">Battle reader</text>
-            <text x="472" y="104" font-size="11.5" class="quiet">messages, banners, HP</text>
-            <text x="472" y="120" font-size="11.5" class="quiet">become battle events</text>
+            <text x="472" y="104" font-size="12.5" class="quiet">messages, banners, HP</text>
+            <text x="472" y="120" font-size="12.5" class="quiet">become battle events</text>
 
             <rect x="576" y="60" width="160" height="72" rx="8" class="box"/>
             <text x="656" y="84" font-weight="600" class="ink">Rebuild</text>
-            <text x="656" y="104" font-size="11.5" class="quiet">Showdown protocol</text>
-            <text x="656" y="120" font-size="11.5" class="quiet">plus a request</text>
+            <text x="656" y="104" font-size="12.5" class="quiet">Showdown protocol</text>
+            <text x="656" y="120" font-size="12.5" class="quiet">plus a request</text>
 
             <rect x="576" y="196" width="160" height="72" rx="8" class="box"/>
             <text x="656" y="220" font-weight="600" class="ink">Agent, 4 seeds</text>
-            <text x="656" y="240" font-size="11.5" class="quiet">SD2.6 policy + search</text>
-            <text x="656" y="256" font-size="11.5" class="quiet">sets from usage stats</text>
+            <text x="656" y="240" font-size="12.5" class="quiet">SD2.6 policy + search</text>
+            <text x="656" y="256" font-size="12.5" class="quiet">sets from usage stats</text>
 
             <rect x="392" y="196" width="160" height="72" rx="8" class="box"/>
             <text x="472" y="220" font-weight="600" class="ink">Vote</text>
-            <text x="472" y="240" font-size="11.5" class="quiet">same move: 4/4</text>
-            <text x="472" y="256" font-size="11.5" class="quiet">split: CLOSE CALL</text>
+            <text x="472" y="240" font-size="12.5" class="quiet">same move: 4/4</text>
+            <text x="472" y="256" font-size="12.5" class="quiet">split: CLOSE CALL</text>
 
             <rect x="208" y="196" width="160" height="72" rx="8" class="box"/>
             <text x="288" y="220" font-weight="600" class="ink">Terminal</text>
-            <text x="288" y="240" font-size="11.5" class="quiet">Turn 5: move</text>
-            <text x="288" y="256" font-size="11.5" class="quiet">moonblast 3/4</text>
+            <text x="288" y="240" font-size="12.5" class="quiet">Turn 5: move</text>
+            <text x="288" y="256" font-size="12.5" class="quiet">moonblast 3/4</text>
 
             <rect x="24" y="196" width="160" height="72" rx="8" class="box box-accent"/>
             <text x="104" y="220" font-weight="600" class="ink">Player</text>
-            <text x="104" y="240" font-size="11.5" class="ink">reads and taps</text>
-            <text x="104" y="256" font-size="11.5" class="ink">every move by hand</text>
+            <text x="104" y="240" font-size="12.5" class="ink">reads and taps</text>
+            <text x="104" y="256" font-size="12.5" class="ink">every move by hand</text>
           </g>
-          <text x="664" y="168" font-size="11.5" class="quiet">each decision</text>
-          <text x="112" y="168" font-size="11.5" class="quiet">the game’s only input</text>
+          <text x="664" y="168" font-size="12.5" class="quiet">each decision</text>
+          <text x="112" y="168" font-size="12.5" class="quiet">the game’s only input</text>
         </svg>
         <figcaption>From screen to suggestion, in 8 steps.</figcaption>
       </figure>
@@ -223,12 +242,12 @@
 
       <p>The number I’m proudest of is how fast new problems dried up. My first ten live battles turned up 27 new bugs; the last eight turned up 2.</p>
 
-      <figure class="figure-svg">
-        <svg class="chart" viewBox="0 0 760 312" role="img" aria-labelledby="bugs-title bugs-desc" font-size="12">
+      <figure class="figure-svg fig">
+        <svg class="chart" viewBox="0 0 760 312" role="img" aria-labelledby="bugs-title bugs-desc" font-size="13.5">
           <title id="bugs-title">New bugs per 10 live battles fell from 27 to 2</title>
           <desc id="bugs-desc">Bugs first seen in each block of 10 live battles: 27, 11, 10, 2, 7, 5, 12, 11, 6, 3, 1, and 2 in the last block of 8. Battles 61 to 80 rose when two new teams were introduced.</desc>
-          <text x="40" y="30" font-size="15" font-weight="600" class="ink">New bugs per 10 live battles fell from 27 to 2</text>
-          <text x="40" y="50" font-size="11.5" class="quiet">Bugs first seen in each block of 10 live battles; the last block has 8</text>
+          <text x="40" y="30" font-size="17" font-weight="600" class="ink">New bugs per 10 live battles fell from 27 to 2</text>
+          <text x="40" y="50" font-size="12.5" class="quiet">Bugs first seen in each block of 10 live battles; the last block has 8</text>
           <g class="bars">
             <rect x="50.3"  y="100.0" width="36" height="160.0" rx="3"><title>Live battles 1–10: 27 new bugs</title></rect>
             <rect x="107.0" y="194.8" width="36" height="65.2"  rx="3"><title>Live battles 11–20: 11 new bugs</title></rect>
@@ -257,7 +276,7 @@
             <text x="635.0" y="248.1">1</text>
             <text x="691.7" y="242.1">2</text>
           </g>
-          <g text-anchor="middle" font-size="11" class="quiet">
+          <g text-anchor="middle" font-size="12" class="quiet">
             <text x="68.3"  y="278">1–10</text>
             <text x="125.0" y="278">11–20</text>
             <text x="181.7" y="278">21–30</text>
@@ -271,10 +290,10 @@
             <text x="635.0" y="278">101–110</text>
             <text x="691.7" y="278">111–118</text>
           </g>
-          <line x1="40" x2="720" y1="260" y2="260" class="stroke-axis"/>
+          <line x1="40" x2="720" y1="260" y2="260" class="stroke-axis" stroke-width="1.25"/>
           <path d="M390.3 164.9V156.9H483.0V164.9" fill="none" class="stroke-ref" stroke-width="1.25"/>
-          <text x="436.7" y="150.9" text-anchor="middle" font-size="11.5" class="quiet">two new teams</text>
-          <text x="40" y="300" font-size="11.5" class="quiet">Live battles, in the order played</text>
+          <text x="436.7" y="150.9" text-anchor="middle" font-size="12.5" class="quiet">two new teams</text>
+          <text x="40" y="300" font-size="12.5" class="quiet">Live battles, in the order played</text>
         </svg>
         <figcaption>Bug log and battle metrics, 118 live battles.</figcaption>
       </figure>
