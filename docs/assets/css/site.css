@@ -304,6 +304,12 @@ main:focus { outline: none; }
 .figure-svg .bars rect.bar-accent { fill: var(--accent); }
 .figure-svg .bars rect:hover { opacity: .8; }
 
+.post pre.cite {
+  margin: 0 0 22px; padding: 14px 16px; overflow-x: auto; background: var(--code-bg);
+  border: 1px solid var(--line); border-radius: 10px; font-size: 14px; line-height: 1.5;
+}
+.post pre.cite code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+
 .refs li { font-size: 15px; }
 .post-end { margin-top: 40px; }
 
@@ -319,4 +325,10 @@ main:focus { outline: none; }
   .toc ol { columns: 1; }
   .post th, .post td { padding: 8px 10px; }
   .post table { font-size: 13.5px; }
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link, .back, .post-end, .theme-toggle { display: none !important; }
+  .post figure, .post .table-wrap, .post pre.cite, .figure-svg { break-inside: avoid; }
+  .post h2 { break-after: avoid; }
 }

@@ -14,6 +14,14 @@
   <meta property="og:image" content="https://haydenchiu.github.io/blog/pokemon-champions-assistant/media/season-high-result.jpg">
   <meta property="article:published_time" content="2026-12-02">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Building a live AI assistant for Pokémon Champions">
+  <meta name="citation_author" content="Chiu, Hayden">
+  <meta name="citation_publication_date" content="2026/12/02">
+  <meta name="citation_publisher" content="Zenodo">
+  <meta name="citation_doi" content="10.5281/zenodo.24848399">
+  <meta name="citation_abstract_html_url" content="https://haydenchiu.github.io/blog/pokemon-champions-assistant/">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/24848399/files/chiu-pokemon-champions-assistant-v1.0.0.pdf">
+  <meta name="citation_language" content="en">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6f6b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3EHC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +62,7 @@
       <header class="post-header">
         <a class="back" href="/#writing">← Writing</a>
         <h1>Building a live AI assistant for Pokémon Champions</h1>
-        <p class="post-meta"><time datetime="2026-12-02">December 2, 2026</time> · Hayden Chiu</p>
+        <p class="post-meta"><time datetime="2026-12-02">December 2, 2026</time> · Hayden Chiu · DOI <a href="https://doi.org/10.5281/zenodo.24848399">10.5281/zenodo.24848399</a></p>
       </header>
 
       <p>On turn 2 of battle 115, I was about to attack with Mimikyu. The little terminal beside my game said Swords Dance instead, all four of its searches agreeing. I went with it. Mimikyu knocked out Lucario and Mega Clefable, and I won.</p>
@@ -87,6 +95,7 @@
           <li><a href="#bugs">The bugs, and how I fixed them</a></li>
           <li><a href="#hard">What makes a live game assistant hard</a></li>
           <li><a href="#next">What’s next</a></li>
+          <li><a href="#cite">Cite this post</a></li>
           <li><a href="#references">References</a></li>
         </ol>
       </nav>
@@ -206,8 +215,8 @@
       </div>
 
       <figure>
-        <div class="frame"><img src="media/season-high-result.jpg" width="1428" height="660" loading="lazy" decoding="async" alt="The result screen at the season high: Master Ball tier, rank 2, placement No. 3,717, rating 1,977"></div>
-        <figcaption>My result screen at the season high, 1 December, after battle 115. I’ve covered the rating’s decimals.</figcaption>
+        <div class="frame"><img src="media/season-high-result.jpg" width="1428" height="660" loading="lazy" decoding="async" alt="The result screen at the season high: Master Ball tier, rank 2, placement about No. 3,700, rating 1,977"></div>
+        <figcaption>My result screen at the season high, 1 December, after battle 115. I’ve covered the rating’s decimals and the placement’s last two digits.</figcaption>
       </figure>
 
       <p>One honest caveat: the record and the rating are mine, not the agent’s. I made every move, and there’s no control group, so they say nothing firm about how much the advice helped.</p>
@@ -354,9 +363,26 @@
         <li>Every new battle goes through the same replay, fix and regression loop as the first 122.</li>
       </ul>
 
+      <h2 id="cite">Cite this post</h2>
+
+      <p>Hayden Chiu, <em>Building a live AI assistant for Pokémon Champions</em>, 2 December 2026. Zenodo. DOI <a href="https://doi.org/10.5281/zenodo.24848399">10.5281/zenodo.24848399</a>.</p>
+
+      <pre class="cite"><code>@techreport{chiu2026champions,
+  author      = {Chiu, Hayden},
+  title       = {Building a live AI assistant for Pok{\'e}mon Champions},
+  year        = {2026},
+  month       = dec,
+  institution = {Zenodo},
+  type        = {Technical note},
+  version     = {1.0.0},
+  doi         = {10.5281/zenodo.24848399},
+  url         = {https://doi.org/10.5281/zenodo.24848399}
+}</code></pre>
+
       <h2 id="references">References</h2>
       <ul class="refs">
         <li>King Chung (Johnny) Ho, <a href="https://johnny5550822.github.io/blog/pokemon-ai-on-a-macbook/">How I Trained a Competitive Pokémon AI Agent Using a MacBook in Less Than 2 Months!</a>, 21 November 2026. DOI <a href="https://doi.org/10.5281/zenodo.24435628">10.5281/zenodo.24435628</a>.</li>
+        <li>King Chung (Johnny) Ho, <a href="https://johnny5550822.github.io/blog/pokemon-ai-champions-transfer/">Can My Pokémon AI Play a Different Game? Zero-Shot Transfer from Top 25 in Gen 9 OU to Top 50 in Pokémon Champions, and Beyond</a>, 4 December 2026. DOI <a href="https://doi.org/10.5281/zenodo.24829468">10.5281/zenodo.24829468</a>.</li>
       </ul>
 
       <p class="post-end"><a href="/#writing">← More writing</a></p>
